@@ -60,3 +60,8 @@ tbody td textarea{width:100%;min-height:44px;padding:8px;border-radius:6px;borde
 .slide-card button{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
   color:var(--txt);font-family:inherit;font-size:12.5px;cursor:pointer}
 .slide-card button:hover{border-color:var(--gold);color:var(--gold)}
+
+.fmt-bar{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:12px;opacity:.9}
+.fmt-bar button{padding:4px 10px;cursor:pointer;white-space:nowrap}
+.fmt-bar span{opacity:.7}
+textarea{white-space:pre-wrap}

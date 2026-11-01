@@ -100,6 +100,35 @@ $("autor-foto").addEventListener("change", e => {
   render();
 }));
 
+// ===== Negrilla: **frase** (botón N o Ctrl+B sobre el texto seleccionado) =====
+// Funciona en el título de portada, en cada celda de las láminas y en la pregunta.
+let ultimoTexto = null;
+document.addEventListener("focusin", e => { if (e.target.tagName === "TEXTAREA") ultimoTexto = e.target; });
+function alternarNegrilla(ta){
+  if (!ta) return;
+  const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value;
+  if (a === b) return;
+  const sel = v.slice(a, b);
+  const envuelto = sel.length > 4 && sel.startsWith("**") && sel.endsWith("**");
+  const nuevo = envuelto ? sel.slice(2, -2) : "**" + sel + "**";
+  ta.value = v.slice(0, a) + nuevo + v.slice(b);
+  ta.setSelectionRange(a, a + nuevo.length);
+  ta.focus();
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".btn-negrilla");
+  if (!btn) return;
+  const zona = btn.closest("fieldset");
+  const ta = (ultimoTexto && zona && zona.contains(ultimoTexto)) ? ultimoTexto : (zona && zona.querySelector("textarea"));
+  alternarNegrilla(ta);
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "b" || e.key === "B") && e.target.tagName === "TEXTAREA"){
+    e.preventDefault(); alternarNegrilla(e.target);
+  }
+});
+
 // ===== Tabla de láminas (editable como hoja de cálculo). Sin columna de título: =====
 // las láminas de desarrollo no tienen título (regla del proyecto), solo texto.
 function pintarTabla(){
