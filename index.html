@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador de Carruseles · La Tribuna</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?_=16">
 </head>
 <body>
 <header>
   <h1>Generador de <span>Carruseles</span> · La Tribuna</h1>
-  <p>Arma un carrusel (portada + hasta 5 láminas + [Autor] + CTA del tema + CTA fijo) y descarga cada lámina en PNG, 1080×1440.</p>
+  <p>Arma un carrusel (portada + hasta 10 láminas + [Autor] + CTA del tema + CTA fijo) y descarga cada lámina en PNG, 1080×1440.</p>
 </header>
 
 <main>
@@ -24,6 +24,14 @@
       <label>Tema / categoría (aparece en la portada y al pie de cada lámina)
         <select id="tema"></select>
       </label>
+      <div id="wrap-categorias">
+        <div class="cat-bar">
+          <input type="text" id="categoria-nueva" maxlength="22" placeholder="Nueva categoría" aria-label="Nueva categoría">
+          <button type="button" id="btn-add-categoria">+ Agregar</button>
+          <button type="button" id="btn-quitar-categoria" hidden>Quitar</button>
+        </div>
+        <p class="gen-hint" id="categoria-aviso" aria-live="polite"></p>
+      </div>
       <label>Plantilla (diseño y paleta)
         <select id="plantilla"></select>
       </label>
@@ -68,7 +76,7 @@
     </fieldset>
 
     <fieldset>
-      <legend>4. Láminas de desarrollo (hasta 5)</legend>
+      <legend>4. Láminas de desarrollo (hasta 10)</legend>
       <p class="gen-hint">
         Escriba aquí como en una hoja de cálculo. Las láminas de desarrollo no llevan título,
         solo el texto. También puede <b>pegar directamente desde Excel</b> (copie la columna y
@@ -109,8 +117,8 @@
 </main>
 
 <script src="assets/lib/fflate.min.js"></script>
-<script src="js/data.js?_=14"></script>
-<script src="js/render.js?_=14"></script>
-<script src="js/app.js?_=14"></script>
+<script src="js/data.js?_=16"></script>
+<script src="js/render.js?_=16"></script>
+<script src="js/app.js?_=16"></script>
 </body>
 </html>

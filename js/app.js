@@ -40,10 +40,63 @@ function refreshPlantillas(){
   $("plantilla").value = state.plantilla;
   refreshHintPlantilla();
 }
+// Categorías que el usuario agrega desde la app. Se guardan en este navegador
+// (localStorage) y solo aplican a "Noticia / hecho".
+const CLAVE_CATEGORIAS = "lt-carruseles-categorias";
+function leerCategorias(){
+  try {
+    const v = JSON.parse(localStorage.getItem(CLAVE_CATEGORIAS));
+    return Array.isArray(v) ? v.filter(t => typeof t === "string" && t) : [];
+  } catch (e) { return []; }
+}
+let categoriasPropias = leerCategorias();
+function guardarCategorias(){
+  try { localStorage.setItem(CLAVE_CATEGORIAS, JSON.stringify(categoriasPropias)); return true; }
+  catch (e) { return false; }
+}
+function temasDelTipo(){
+  if (state.tipo.id !== "noticia") return state.tipo.temas;
+  return state.tipo.temas.concat(categoriasPropias.filter(t => state.tipo.temas.indexOf(t) === -1));
+}
 function refreshTemas(){
-  fillSelect($("tema"), state.tipo.temas, t => t, t => t);
-  if (state.tipo.temas.indexOf(state.tema) === -1) state.tema = state.tipo.temas[0];
+  const temas = temasDelTipo();
+  fillSelect($("tema"), temas, t => t, t => t);
+  if (temas.indexOf(state.tema) === -1) state.tema = temas[0];
   $("tema").value = state.tema;
+  $("wrap-categorias").hidden = state.tipo.id !== "noticia";
+  refreshBotonQuitarCategoria();
+}
+// "Quitar" solo aparece para las categorías agregadas por el usuario.
+function refreshBotonQuitarCategoria(){
+  $("btn-quitar-categoria").hidden = categoriasPropias.indexOf(state.tema) === -1;
+}
+function agregarCategoria(){
+  const nombre = $("categoria-nueva").value.trim().replace(/\s+/g, " ");
+  if (!nombre) return;
+  const existente = temasDelTipo().find(t => t.localeCompare(nombre, "es", { sensitivity: "base" }) === 0);
+  let aviso = "";
+  if (existente) {
+    state.tema = existente;
+    aviso = "«" + existente + "» ya estaba en la lista.";
+  } else {
+    categoriasPropias.push(nombre);
+    state.tema = nombre;
+    aviso = guardarCategorias()
+      ? "«" + nombre + "» quedó guardada en este navegador."
+      : "«" + nombre + "» se agregó, pero este navegador no permite guardarla.";
+  }
+  $("categoria-nueva").value = "";
+  $("categoria-aviso").textContent = aviso;
+  refreshTemas();
+  render();
+}
+function quitarCategoria(){
+  const nombre = state.tema;
+  categoriasPropias = categoriasPropias.filter(t => t !== nombre);
+  guardarCategorias();
+  $("categoria-aviso").textContent = "«" + nombre + "» se quitó de la lista.";
+  refreshTemas();
+  render();
 }
 function refreshHintPlantilla(){
   const cat = CATALOGO_PLANTILLAS.find(c => c.id === state.plantilla);
@@ -62,7 +115,17 @@ $("tipo").addEventListener("change", e => {
   refreshPlantillas();
   render();
 });
-$("tema").addEventListener("change", e => { state.tema = e.target.value; render(); });
+$("tema").addEventListener("change", e => {
+  state.tema = e.target.value;
+  $("categoria-aviso").textContent = "";
+  refreshBotonQuitarCategoria();
+  render();
+});
+$("btn-add-categoria").addEventListener("click", agregarCategoria);
+$("categoria-nueva").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); agregarCategoria(); }
+});
+$("btn-quitar-categoria").addEventListener("click", quitarCategoria);
 $("plantilla").addEventListener("change", e => { state.plantilla = e.target.value; refreshHintPlantilla(); render(); });
 $("pregunta").addEventListener("input", e => { state.pregunta = e.target.value; render(); });
 

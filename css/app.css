@@ -65,3 +65,10 @@ tbody td textarea{width:100%;min-height:44px;padding:8px;border-radius:6px;borde
 .fmt-bar button{padding:4px 10px;cursor:pointer;white-space:nowrap}
 .fmt-bar span{opacity:.7}
 textarea{white-space:pre-wrap}
+
+/* agregar / quitar categorías */
+.cat-bar{display:flex;gap:8px;align-items:stretch}
+#form .cat-bar input[type=text]{flex:1;min-width:0;margin-top:0}
+.cat-bar button{padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);
+  color:var(--txt);font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.cat-bar button:hover{border-color:var(--gold);color:var(--gold)}

@@ -22,7 +22,7 @@ Y luego entrar a `http://localhost:5609` en el navegador.
 Cada carrusel que arma la aplicación tiene, en este orden:
 
 1. **Portada** — imagen + título + tema (categoría).
-2. **Hasta 5 láminas de desarrollo** — cada una con su propio título y su texto.
+2. **Hasta 10 láminas de desarrollo** — solo texto, sin título.
 3. **CTA fijo** (última lámina) — siempre igual, se genera solo:
    > Siga a @LaTribunaColombia
    > Sigue a @latribunacolombia para que no te pierdas nuestro contenido
@@ -41,7 +41,11 @@ nombre, perfil/cargo y foto. Esos datos se muestran en la portada.
 
 ## 3. Llenar el contenido
 
-- **Tema**: escriba o elija de la lista (Pasa en el mundo, Economía, Especiales, etc.).
+- **Tema**: elija de la lista (Pasa en el mundo, Economía, Especiales, etc.).
+- **Categoría nueva** (solo en "Noticia / hecho"): escriba el nombre en la casilla
+  "Nueva categoría" (máximo 22 caracteres) y pulse **+ Agregar** o Enter. Queda
+  guardada en ese navegador. Para borrarla, selecciónela y pulse **Quitar**. En otro
+  computador o navegador no aparece, y se pierde si se borran los datos del sitio.
 - **Plantilla**: elige uno de los diseños disponibles. Mientras no se hayan cargado
   las plantillas reales, la mayoría dicen *"Pendiente de diseño"* y solo sirven para
   probar la app con colores provisionales.

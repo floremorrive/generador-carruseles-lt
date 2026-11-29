@@ -1175,7 +1175,8 @@ const TPL_puraPaja01 = {
     // pero un título más largo (varias líneas) queda tapado por la cámara. Se limita el
     // ancho a 480 (hasta x=550, antes de la imagen) para que NINGÚN título, sin importar
     // su longitud, quede debajo de ella.
-    fitTitle(ctx, d.titulo, 70, 215, 540, 800, 112, 700, "Rajdhani", COLORS.cream, 129, null, "middle");
+    // bottom=735: el periódico empieza en y=743.
+    fitTitle(ctx, d.titulo, 70, 215, 480, 735, 112, 700, "Rajdhani", COLORS.cream, 129, null, "middle");
     drawLogo(ctx, "white", 72, 1236.47, 288.24);
     drawLema(ctx, 72, 1365, 25, COLORS.cream, "left");                 // Lema (FIJO)
   },

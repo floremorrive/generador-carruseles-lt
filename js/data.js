@@ -10,7 +10,7 @@ const TEMAS_NOTICIA = [
   "Pura paja", "Le pasa a las Mujeres", "Temas", "Agro", "Arte y Cultura", "Economía",
   "Educación", "Industria", "Magisterio", "Medio ambiente", "Minería", "Mujeres",
   "Salud", "Servicios públicos", "Mercado Laboral", "Trabajadores", "Género",
-  "Petróleo", "Ciencia y Tecnología", "Pensiones", "Historia", "Energía"
+  "Petróleo", "Ciencia y Tecnología", "Pensiones", "Historia", "Energía", "Justicia"
 ];
 // Temas para carruseles tipo "Puntos de vista" (los .pptx de esta línea solo usan
 // esta única categoría como badge).
